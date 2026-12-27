@@ -1,0 +1,68 @@
+#pragma once
+#include "IConnection.hpp"
+#include "ConnectionDecorator.hpp"
+#include "ConsoleLogger.hpp"
+#include <unordered_map>
+#include <chrono>
+#include <vector>
+
+#define MsgType_Pos		0x4
+#define PacketId_Pos	0x8
+#define MSGTYPE_DATA	(uint8_t)(0x1 << MsgType_Pos)
+#define MSGTYPE_PUBACK	(uint8_t)(0x2 << MsgType_Pos)
+#define MSGTYPE_PUBREC	(uint8_t)(0x3 << MsgType_Pos)
+#define MSGTYPE_PUBREL	(uint8_t)(0x4 << MsgType_Pos)
+#define MSGTYPE_PUBCOMP	(uint8_t)(0x5 << MsgType_Pos)
+
+#define QOSHEADER_LEN 3
+
+
+
+class BaseQualityStrategy: public ConnectionDecorator {
+protected:
+	enum class QosState: uint8_t {
+		WAIT_PUBACK,
+		WAIT_PUBREC,
+		WAIT_PUBREL,
+		WAIT_PUBCOMP,
+		FINISHED
+	};
+
+	enum class MsgType: uint8_t { 
+		DATA = MSGTYPE_DATA,
+		PUBACK = MSGTYPE_PUBACK,
+		PUBREC = MSGTYPE_PUBREC,
+		PUBREL = MSGTYPE_PUBREL,
+		PUBCOMP = MSGTYPE_PUBCOMP
+	};
+
+	struct PendingMessage {
+		uint16_t packetId;
+		MsgType msgType;
+		std::chrono::steady_clock::time_point lastSent;
+		Packet packet;
+		QosState state;
+		int retries{0};
+		uint64_t timerId;
+	};
+
+	// packetId to PendingMessage
+	mutable std::unordered_map<uint16_t, PendingMessage> pendingMessages;
+	mutable uint16_t currMsgId = 33;
+
+	virtual IConnection::Status sendPubAck(uint16_t packetId) const;
+	virtual IConnection::Status sendPubRec(uint16_t packetId) const;
+	virtual IConnection::Status sendPubRel(uint16_t packetId) const;
+	virtual IConnection::Status sendPubComp(uint16_t packetId) const;
+
+	std::shared_ptr<PendingMessage> parseMsg(Packet const& packet) const;
+	virtual void trimQosHeader(std::vector<uint8_t>& header) const;
+
+public:
+	using ConnectionDecorator::ConnectionDecorator;
+
+	virtual ~BaseQualityStrategy() = default;
+
+	IConnection::Status send(Packet& packet, int flag = 0) const override;
+	IConnection::Status recv(Packet& packet, int flag = 0) const override;
+};
