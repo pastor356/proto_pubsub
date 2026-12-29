@@ -6,3 +6,5 @@ Implementation of unnamed protocol in publish-subscribe archtecture. `docs` dire
 Broker have been executed and tested on Raspberry Pi 4B with voidlinux (last updated: Dec 2026). 
 
  Warning: before executing consumer's application on ARM SBCs you need to set `OPEN_SSL_armcap=0` first.
+
+`docs/diagrams.drawio` contains use cases, sequence diagrams and other helpful stuff.
