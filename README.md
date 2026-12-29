@@ -5,4 +5,4 @@ Implementation of unnamed protocol in publish-subscribe archtecture. `docs` dire
 
 Broker have been executed and tested on Raspberry Pi 4B with voidlinux. 
 
- * Warning: while executing consumer's application on ARM SBCs you need to set `OPEN_SSL_armcap=0` first. Example: `OPENSSL_armcap=0 ./lib/cons_app/consApp temperature log pass` 
+ * Warning: while executing consumer's application on ARM SBCs you need to set `OPEN_SSL_armcap=0` first.
