@@ -2,3 +2,7 @@
 Implementation of unnamed protocol in publish-subscribe archtecture. `docs` directory contains some UML diagrams, `lib` contains subsystem's directories. `test` contains unit and integration tests made with gtest and gmock.
 
 `lib/cons_app` is consumer's application subsystem, which uses ActiveQueue pattern to insert measurements into InfluxDB database. Grafana could be used to visualize plots.
+
+Broker have been executed and tested on Raspberry Pi 4B with voidlinux. 
+
+ * Warning: while executing consumer's application on ARM SBCs you need to set `OPEN_SSL_armcap=0` first. Example: `OPENSSL_armcap=0 ./lib/cons_app/consApp temperature log pass` 
