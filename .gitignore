@@ -1,4 +1,4 @@
-build
 SQLiteCpp
 influxdb-cxx
-
+build
+*.swp
