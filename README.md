@@ -3,6 +3,6 @@ Implementation of unnamed protocol in publish-subscribe archtecture. `docs` dire
 
 `lib/cons_app` is consumer's application subsystem, which uses ActiveQueue pattern to insert measurements into InfluxDB database. Grafana could be used to visualize plots.
 
-Broker have been executed and tested on Raspberry Pi 4B with voidlinux (Dec 2026). 
+Broker have been executed and tested on Raspberry Pi 4B with voidlinux (last updated: Dec 2026). 
 
  Warning: before executing consumer's application on ARM SBCs you need to set `OPEN_SSL_armcap=0` first.
